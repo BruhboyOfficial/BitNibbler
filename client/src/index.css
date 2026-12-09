@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+}
+
+/*
+  .gameboard-wrap controls the game board size using pure CSS media queries.
+  --portrait-size = largest square fitting in portrait layout (header + dpad on bottom).
+  Landscape uses 1/3 of that to keep it compact.
+*/
+:root {
+  --gameboard-portrait-size: min(
+    min(100vw, 100vh) - 16px,
+    max(100vw, 100vh) - 60px - 224px - 16px
+  );
+}
+
+.gameboard-wrap {
+  flex-shrink: 0;
+}
+
+@media (orientation: portrait) {
+  .gameboard-wrap {
+    width: var(--gameboard-portrait-size);
+    height: var(--gameboard-portrait-size);
+  }
+}
+
+@media (orientation: landscape) {
+  .gameboard-wrap {
+    width: calc(var(--gameboard-portrait-size) / 1.5);
+    height: calc(var(--gameboard-portrait-size) / 1.5);
+  }
+}
+
+.gameboard-wrap canvas {
+  width: 100%;
+  height: 100%;
+}
