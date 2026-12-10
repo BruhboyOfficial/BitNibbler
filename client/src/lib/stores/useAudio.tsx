@@ -34,7 +34,6 @@ export const useAudio = create<AudioState>()(
       toggleMusicMute: () => {
         const isMusicMuted = !get().isMusicMuted;
         set({ isMusicMuted });
-
         if (isMusicMuted) {
           get().backgroundMusic?.pause();
         } else {
@@ -47,7 +46,8 @@ export const useAudio = create<AudioState>()(
 
         let { backgroundMusic } = get();
         if (!backgroundMusic) {
-          backgroundMusic = new Audio("/sounds/background.mp3");
+          const base = import.meta.env.BASE_URL;
+          backgroundMusic = new Audio(`${base}sounds/background.mp3`);
           backgroundMusic.loop = true;
           backgroundMusic.volume = 0.3;
           backgroundMusic.preload = "auto";
